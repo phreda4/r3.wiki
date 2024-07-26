@@ -14,6 +14,10 @@ This program is a browser for files in the r3/ folder.
 
 You can use any notepad for edit code and run with this browser.
 
+![image](https://github.com/user-attachments/assets/10b82f55-4155-4832-bef3-9e664712c338)
+
+![image](https://github.com/user-attachments/assets/42410ae3-31e4-4853-b352-adedbd34e295)
+
 
 
 
