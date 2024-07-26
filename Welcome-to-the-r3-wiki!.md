@@ -1,5 +1,3 @@
-Welcome to the r3 wiki!
-
 r3 is a computer language, with ideas from ColorForth, very small and simple to learn but difficult to master.
 
 Only download the actual repository, decompress in a folder and execute r3.exe
