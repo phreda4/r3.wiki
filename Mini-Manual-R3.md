@@ -195,7 +195,7 @@ NAND?	| Logical conditioners NOT AND
 
 And the interval comparator that consumes two numbers, ` a b c -- a `
 ```
-BT?	| Conditional between
+IN?	| Conditional between
 ```
 
 ## Words to modify the DATA STACK
@@ -211,6 +211,7 @@ PICK4	| a b c d e -- a b c d e a
 SWAP	| a b -- b a
 NIP	| a b -- b
 ROT	| a b c -- b c a
+-ROT	| a b c -- c a b
 2DUP	| a b -- a b a b
 2DROP	| a b --
 3DROP	| a b c --
@@ -231,6 +232,7 @@ R@	| -- a 		; r: a -- a
 AND	| a b -- c
 OR	| a b -- c
 XOR	| a b -- c
+NAND	| a b -- c
 NOT	| a -- b
 ```
 
