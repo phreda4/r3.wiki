@@ -2,24 +2,9 @@
 
 **A Concatenative Language Derived from ColorForth**
 
-*Pablo H. Reda - 2025*
-
-*English Translation and Corrections*
+*Pablo H. Reda*
 
 Repository: https://github.com/phreda4/r3
-
----
-
-## Quick Reference Guide
-
-- **Getting Started** → [Programming a Computer](#programming-a-computer)
-- **Language Basics** → [R3 Language](#r3-language)
-- **Stack Operations** → [Data Stack](#data-stack)
-- **Control Flow** → [Conditionals](#conditionals), [Repetition](#repetition)
-- **Memory & Variables** → [Variables and Memory](#variables-and-memory)
-- **Common Errors** → [Debugging Guide](#debugging-guide)
-- **Complete Examples** → [Simple Game](#complete-example-simple-game)
-- **Word Reference** → [Base Dictionary](#appendix-1---base-dictionary)
 
 ---
 
@@ -37,15 +22,15 @@ Repository: https://github.com/phreda4/r3
 10. [Variables and Memory](#variables-and-memory)
 11. [Text and Memory](#text-and-memory)
 12. [Registers A and B](#registers-a-and-b)
-
-13. [Return Stack](#return-stack)
-14. [Operating System Connection](#operating-system-connection)
-15. [Libraries](#libraries)
-16. [Complete Example: Simple Game](#complete-example-simple-game)
-17. [Debugging Guide](#debugging-guide)
-18. [Common Patterns](#common-patterns)
-19. [Performance Considerations](#performance-considerations)
-20. [Appendix 1 - Base Dictionary](#appendix-1---base-dictionary)
+13. [Memory Management in R3forth](#memory-management-in-r3forth)
+14. [Return Stack](#return-stack)
+15. [Operating System Connection](#operating-system-connection)
+16. [Libraries](#libraries)
+17. [Complete Example: Simple Game](#complete-example-simple-game)
+18. [Debugging Guide](#debugging-guide)
+19. [Common Patterns](#common-patterns)
+20. [Performance Considerations](#performance-considerations)
+21. [Appendix 1 - Base Dictionary](#appendix-1---base-dictionary)
 
 ---
 
@@ -104,7 +89,7 @@ As DATA we need to represent places in memory where to store numbers, which can 
 
 - **QUANTITY**, for example: 3 lives
 - **ADDRESS or LOCATION**, for example: position 100 on the screen
-- **STATE**, for example: jumping or falling
+- **STATE**, for example: jumping as 1 or falling as 2, etc.
 
 As CODE we need to build ACTIONS.
 
@@ -168,7 +153,9 @@ Programs consist of words (space-separated tokens). The language searches a dict
 4. Known words → execute
 5. Unknown words → compilation error
 
-> **If you are a expert read this.** r3 is not like other forth, all the program is compiled and then execute, when say push to stack, te exac term is compile to push to stack and when say execute, the exac behavior is compile to execute the word.
+> **for experts** r3 is not like others forth, the whole program is compiled and then executed, when you say push to the stack, the exact term is compile to push to the stack, when you say execute, the exact behavior is compile to execute word.
+
+> **for not experts** Don't worry about internals !
 
 ### Prefix System
 
@@ -349,6 +336,22 @@ Some words PRODUCE numbers (like DUP duplicating the top of stack), others CONSU
 :good-example | n --
     5 >? ( dup drop )   | Branch is balanced
     drop ;              | Always works
+```
+
+The stack is a short memory location and a way of passing numbers between words. Don't use the stack as a data structure; if you need a stack, build one.
+
+```forth
+#mystack * 800 | 100 cells
+#mystack> 'mystack
+
+::mypush  | v --
+	mystack> !+ 'mystack> ! ;
+	
+::mypop  | -- v
+	-8 'mystack> +! mystack> @ ;
+	
+::mydepth | -- d
+	mystack> 'mystack - 3 >> ; | 3 >> is 8 /
 ```
 
 ---
@@ -2854,6 +2857,8 @@ Essential words in the R3 base dictionary:
 | `cB!+` | `a --` | Store byte at B and increment | +1 |
 | `dA!+` | `a --` | Store dword at A and increment | +4 |
 | `dB!+` | `a --` | Store dword at B and increment | +4 |
+| `AB[` | `--` | Store A and B in r-stack | - |
+| `]BA` | `--` | Restore B and A from r-stack | - |
 
 ### Memory Block Operations
 
@@ -2926,7 +2931,7 @@ This manual provides comprehensive coverage of R3forth programming concepts and 
 - Use deep stack operations (factor instead)
 - Optimize prematurely
 - Mix memory access sizes carelessly
-- Leave stack imbalanced
+- Leave stack imbalanced, if not needed !
 
 ### Resources
 
